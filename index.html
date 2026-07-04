@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulse — Finance, Business & Tech News</title>
+  <meta name="description" content="Your personal daily news hub for Finance, Business and Technology updates from around the world. Curated live news from Reuters, BBC, CNBC, TechCrunch and more.">
+  <meta name="keywords" content="finance news, business news, technology news, global news, stock market, crypto, startups">
+  <meta name="author" content="Pulse News Dashboard">
+  <meta property="og:title" content="Pulse — Personal News Dashboard">
+  <meta property="og:description" content="Daily Finance, Business & Tech news curated just for you.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ── Navigation Bar ───────────────────────────────────────────────────── -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-brand" title="Pulse News Dashboard">
+      <span class="brand-icon" aria-hidden="true">⚡</span>
+      <span class="brand-name">PULSE</span>
+    </div>
+
+    <div class="nav-search">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input
+        type="search"
+        id="search-input"
+        placeholder="Search headlines… (Ctrl+K)"
+        aria-label="Search news articles"
+        autocomplete="off"
+      >
+    </div>
+
+    <div class="nav-actions">
+      <!-- Refresh News Button -->
+      <button id="refresh-btn" class="icon-btn" aria-label="Refresh news and search web">
+        🔄 <span class="btn-text">Refresh</span>
+      </button>
+      
+      <!-- Agent Copilot Trigger Button -->
+      <button id="agent-btn" class="icon-btn" aria-label="Open Agent Copilot Panel">
+        🤖 <span class="btn-text">Agent Copilot</span>
+      </button>
+      
+      <button id="bookmarks-btn" class="icon-btn" aria-label="Open bookmarks">
+        🔖 <span id="bookmark-count" aria-live="polite">0</span>
+      </button>
+      <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark/light mode">🌙</button>
+      <div class="live-badge" aria-label="Live news feed">● LIVE</div>
+    </div>
+  </nav>
+
+  <!-- ── Breaking News Ticker ──────────────────────────────────────────────── -->
+  <div id="ticker-wrap" role="marquee" aria-label="Breaking news ticker">
+    <span class="ticker-label">BREAKING</span>
+    <div class="ticker-content">
+      <div class="ticker-inner" id="ticker-inner">
+        <span class="ticker-item">
+          <span class="ticker-dot">●</span>
+          Loading latest headlines…
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Live Market Bar ────────────────────────────────────────────────────── -->
+  <div id="market-bar" role="complementary" aria-label="Live crypto market prices">
+    <div class="market-bar-inner" id="market-bar-inner">
+      <div class="market-loading">⏳ Loading market data…</div>
+    </div>
+  </div>
+
+  <!-- ── Main Content ───────────────────────────────────────────────────────── -->
+  <main id="main" role="main">
+
+    <!-- Category Tabs -->
+    <div class="category-tabs" id="category-tabs" role="tablist" aria-label="News categories">
+      <button class="tab active" data-category="all"          role="tab" aria-selected="true"  id="tab-all">🌐 All</button>
+      <button class="tab"        data-category="finance"      role="tab" aria-selected="false" id="tab-finance">💰 Finance</button>
+      <button class="tab"        data-category="tech"         role="tab" aria-selected="false" id="tab-tech">💻 Tech</button>
+      <button class="tab"        data-category="ai"           role="tab" aria-selected="false" id="tab-ai">🤖 AI</button>
+      <button class="tab"        data-category="geopolitics"  role="tab" aria-selected="false" id="tab-geopolitics">🌍 Geopolitics</button>
+      <button class="tab"        data-category="investments"  role="tab" aria-selected="false" id="tab-investments">📈 Investments</button>
+      <button class="tab"        data-category="mutualfunds"  role="tab" aria-selected="false" id="tab-mutualfunds">🐷 Mutual Funds</button>
+    </div>
+
+    <!-- News Summary Section -->
+    <section id="summary-section" class="summary-section" aria-label="News summary by category">
+      <div class="summary-header">
+        <h2 class="summary-title">📊 Today's News Summary</h2>
+        <button id="toggle-summary" class="toggle-btn" aria-label="Toggle summary" aria-expanded="true">−</button>
+      </div>
+      <div id="summary-content" class="summary-content">
+        <div id="summary-grid" class="summary-grid">
+          <!-- Summary items injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Hero Article -->
+    <section id="hero-section" aria-label="Featured article">
+      <div id="hero-card" class="hero-skeleton skeleton" role="article"></div>
+    </section>
+
+    <!-- News Grid -->
+    <section id="news-section" aria-label="News articles">
+      <div class="section-header">
+        <h2 class="section-title" id="section-title">Latest Updates</h2>
+        <div class="section-meta" id="section-meta" aria-live="polite"></div>
+      </div>
+
+      <div id="news-grid" class="news-grid" role="feed" aria-label="News feed">
+        <!-- Skeleton cards injected by JS -->
+        <div class="card-skeleton skeleton"></div>
+        <div class="card-skeleton skeleton"></div>
+        <div class="card-skeleton skeleton"></div>
+        <div class="card-skeleton skeleton"></div>
+        <div class="card-skeleton skeleton"></div>
+        <div class="card-skeleton skeleton"></div>
+      </div>
+
+      <div id="load-more-wrap">
+        <button id="load-more-btn" aria-label="Load more articles">
+          Load More ↓
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Agent Copilot Side Panel ───────────────────────────────────────────── -->
+  <div id="agent-overlay" class="overlay hidden" aria-hidden="true"></div>
+  <aside id="agent-panel" class="panel hidden" role="complementary" aria-label="Agent Copilot">
+    <div class="panel-header">
+      <div class="panel-title-wrap">
+        <span class="panel-icon">🤖</span>
+        <h3>Pulse AI Agent</h3>
+      </div>
+      <button id="close-agent" class="icon-btn" aria-label="Close Agent Panel">✕</button>
+    </div>
+
+    <div class="agent-panel-content">
+      <!-- Agent Active Status & Metrics -->
+      <div class="agent-card status-card">
+        <div class="agent-status-header">
+          <div class="pulse-dot"></div>
+          <span class="status-title">Agent Engine: ACTIVE</span>
+        </div>
+        <div class="agent-metrics">
+          <div class="metric">
+            <span class="metric-val" id="metric-fetched">0</span>
+            <span class="metric-lbl">Fetched</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val" id="metric-filtered">0</span>
+            <span class="metric-lbl">Matching Rules</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val text-success" id="metric-score">100%</span>
+            <span class="metric-lbl">Relevance</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent Console Logs -->
+      <div class="agent-section-title">🕵️ Agent Reasoning Log</div>
+      <div class="agent-console">
+        <div class="console-body" id="agent-console-body">
+          <div class="console-line text-muted">[System] Booting Pulse Fetcher Agent...</div>
+          <div class="console-line text-success">[Agent] Connection ready. Awaiting user rules.</div>
+        </div>
+      </div>
+
+      <!-- Agent Control Form -->
+      <div class="agent-section-title">⚙️ Personalization Engine</div>
+      <div class="agent-form">
+        <div class="form-group">
+          <label for="agent-includes">Target Keywords (Include)</label>
+          <input type="text" id="agent-includes" placeholder="e.g. nvidia, biden, interest rates">
+          <small class="form-help">Boosts articles matching these terms</small>
+        </div>
+
+        <div class="form-group">
+          <label for="agent-excludes">Exclude Keywords (Mute)</label>
+          <input type="text" id="agent-excludes" placeholder="e.g. celebrity, sport, gossip">
+          <small class="form-help">Instantly filters out matches</small>
+        </div>
+
+        <div class="form-group">
+          <label>Min Relevance Threshold: <span id="threshold-val">20%</span></label>
+          <input type="range" id="agent-threshold" min="0" max="100" value="20" class="premium-slider">
+        </div>
+        
+        <button id="apply-agent-rules" class="btn-primary w-full">Apply Rules & Refetch</button>
+      </div>
+
+      <!-- Agent Chat interface -->
+      <div class="agent-section-title">💬 Chat with News Copilot</div>
+      <div class="agent-chat-container">
+        <div class="chat-messages" id="agent-chat-messages">
+          <div class="chat-msg system">
+            Hello! I am your news-fetching agent. I analyze all loaded articles across Finance, Tech, AI, Mutual Funds, and Geopolitics. 
+            <br><br>
+            Ask me for a summary, or click a shortcut below!
+          </div>
+        </div>
+        <div class="chat-shortcuts">
+          <button class="shortcut-btn" data-query="Summarize today's headlines">📝 Summarize News</button>
+          <button class="shortcut-btn" data-query="What is the latest in AI and tech?">🤖 Tech & AI updates</button>
+          <button class="shortcut-btn" data-query="Any investment or mutual fund news?">📈 Invest Insights</button>
+        </div>
+        <div class="chat-input-wrap">
+          <input type="text" id="agent-chat-input" placeholder="Ask about today's news...">
+          <button id="agent-chat-send" class="btn-primary">Send</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── Bookmarks Side Panel ───────────────────────────────────────────────── -->
+  <div id="bookmarks-overlay" class="overlay hidden" aria-hidden="true"></div>
+  <aside id="bookmarks-panel" class="panel hidden" role="complementary" aria-label="Saved bookmarks">
+    <div class="panel-header">
+      <h3>📚 Saved Articles</h3>
+      <button id="close-bookmarks" class="icon-btn" aria-label="Close bookmarks panel">✕</button>
+    </div>
+    <div id="bookmarks-list" role="list"></div>
+  </aside>
+
+  <!-- ── Article Detail Modal ───────────────────────────────────────────────── -->
+  <div id="modal-overlay" class="overlay hidden" aria-hidden="true"></div>
+  <div id="article-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Article preview">
+    <div class="modal-inner">
+      <button id="close-modal" class="icon-btn modal-close" aria-label="Close article preview">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ── Footer ─────────────────────────────────────────────────────────────── -->
+  <footer id="footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-brand">⚡ PULSE</div>
+      <p>Your personal Finance, Business &amp; Technology news hub</p>
+      <p class="footer-meta">
+        Curated from Reuters · BBC · CNBC · TechCrunch · The Verge · Ars Technica · Forbes · MarketWatch
+      </p>
+      <p class="footer-meta" style="margin-top:8px;">
+        Auto-refreshes every 10 minutes · Crypto data by CoinGecko
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
